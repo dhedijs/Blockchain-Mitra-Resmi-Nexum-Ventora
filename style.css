@@ -1,0 +1,204 @@
+:root {
+    --sidebar-w: 200px;
+    --navbar-h: 56px;
+    --bs-primary: #2563eb;
+    --bs-primary-rgb: 37, 99, 235;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f1f5f9;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    padding-top: var(--navbar-h);
+}
+
+/* ========== TOP NAVBAR ========== */
+.navbar {
+    height: var(--navbar-h);
+    z-index: 1030;
+}
+
+.navbar .nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    transition: all .15s;
+    border-radius: 8px;
+}
+
+.navbar .nav-link:hover {
+    color: var(--bs-primary);
+    background: #f1f5f9;
+}
+
+.navbar .nav-link.active {
+    color: var(--bs-primary) !important;
+    background: #eff6ff;
+}
+
+.navbar-brand {
+    font-size: 16px;
+    color: #1e293b !important;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+    top: var(--navbar-h);
+    left: 0;
+    width: var(--sidebar-w);
+    z-index: 1020;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        display: none !important;
+    }
+    .navbar-collapse {
+        background: #fff;
+        padding: 1rem 0.75rem;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        max-height: calc(100vh - 56px);
+        overflow-y: auto;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    section {
+        scroll-margin-top: calc(var(--navbar-h) + 8px);
+    }
+    .hero-card h1 {
+        font-size: 1.5rem;
+    }
+    .table thead {
+        display: none;
+    }
+    .table, .table tbody, .table tr, .table td {
+        display: block;
+    }
+    .table tr {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    }
+    .table td {
+        border: none !important;
+        padding: 5px 0 !important;
+        white-space: normal !important;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+    }
+    .table td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #64748b;
+        min-width: 80px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        flex-shrink: 0;
+    }
+    .table td[data-label="#"]:before {
+        min-width: auto;
+    }
+    .table td[data-label="Detail"]:before {
+        display: none;
+    }
+    .table-responsive {
+        overflow: visible !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .main-content {
+        margin-left: var(--sidebar-w);
+    }
+}
+
+/* ========== HERO ========== */
+.hero-card {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1px solid #bfdbfe;
+}
+
+/* ========== SECTIONS ========== */
+section {
+    scroll-margin-top: calc(var(--navbar-h) + 16px);
+}
+
+/* ========== TABLE ========== */
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    border-top: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* ========== TOAST ========== */
+.toast {
+    min-width: 240px;
+}
+
+/* ========== TEXT ========== */
+.fs-7 {
+    font-size: .8rem;
+}
+
+a:not(.btn):hover {
+    text-decoration: underline !important;
+}
+
+/* ========== FORM ========== */
+.form-control:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, .15);
+}
+
+/* ========== MODAL ========== */
+.modal-content {
+    border-radius: 12px;
+}
+
+.modal-header {
+    padding: 14px 18px;
+}
+
+.modal-body {
+    padding: 18px;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
